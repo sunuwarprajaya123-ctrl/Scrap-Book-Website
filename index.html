@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For My Cutieeee</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+
+    :root { --ink:#492e3b; --rose:#e87691; --pink:#ffdce5; --cream:#fff8ec; --leaf:#759477; --gold:#d99b54; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; }
+    body { background:#f7cdd2; color:var(--ink); font-family:'DM Sans',sans-serif; overflow:hidden; }
+    button { border:0; cursor:pointer; font:inherit; }
+    .screen { min-height:100vh; display:none; place-items:center; position:relative; overflow:hidden; isolation:isolate; }
+    .screen.active { display:grid; animation:appear .7s ease both; }
+    .screen:before { content:""; position:absolute; inset:0; opacity:.5; z-index:-1; background:radial-gradient(circle at 10% 20%, #fff6 0 2px, transparent 3px), radial-gradient(circle at 80% 15%, #fff8 0 1px, transparent 2px), linear-gradient(135deg,#f5b9c7,#fce5d0 52%,#b9d4bd); background-size:90px 90px,120px 120px,100% 100%; }
+    .panel { width:min(820px,calc(100% - 32px)); text-align:center; padding:clamp(30px,6vw,75px) clamp(22px,7vw,80px); background:#fff9f3e8; border:1px solid #fff; box-shadow:0 28px 70px #9b536044, inset 0 0 0 8px #f8e1d777; border-radius:4px; position:relative; }
+    .eyebrow { color:var(--leaf); letter-spacing:.2em; text-transform:uppercase; font-size:.72rem; font-weight:700; }
+    h1, h2 { font-family:'Cormorant Garamond',serif; font-weight:700; margin:12px 0 18px; line-height:.94; }
+    h1 { font-size:clamp(3.2rem,9vw,6.5rem); color:#c85271; }
+    h2 { font-size:clamp(2.2rem,5vw,4rem); }
+    p { font-size:clamp(1rem,1.8vw,1.22rem); line-height:1.7; max-width:620px; margin:0 auto 26px; }
+    .signature { font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:#c85271; margin-top:-7px; }
+    .actions { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:22px; }
+    .btn { background:#c85271; color:white; padding:13px 30px; border-radius:100px; box-shadow:0 8px 16px #c8527144; transition:transform .2s, background .2s; min-width:104px; }
+    .btn:hover, .btn:focus-visible { transform:translateY(-3px) scale(1.03); background:#a9405d; outline:3px solid #f4afbd; }
+    .btn.soft { background:#fff; color:#bd5874; border:1px solid #e9afbd; box-shadow:none; }
+    .kitty { width:min(220px,42vw); max-height:250px; object-fit:contain; display:block; margin:0 auto 10px; filter:drop-shadow(0 12px 9px #87505a22); animation:float 3.5s ease-in-out infinite; }
+    .heart { position:absolute; color:#dc607e; animation:drift 4s ease-in infinite; opacity:.7; font-size:1.7rem; }
+    .heart.one { left:8%; top:17%; } .heart.two { right:10%; top:25%; animation-delay:1s; } .heart.three { left:18%; bottom:15%; animation-delay:2s; }
+    .burst { position:absolute; font-size:clamp(2rem,7vw,5rem); animation:pop .9s ease both; }
+    .burst.a { left:18%; top:20%; } .burst.b { right:16%; top:28%; animation-delay:.15s; } .burst.c { left:28%; bottom:18%; animation-delay:.3s; }
+    .toast { position:fixed; inset:auto 20px 28px; margin:auto; width:max-content; max-width:calc(100% - 40px); background:#4d3040; color:#fff; padding:14px 22px; border-radius:100px; z-index:20; animation:toast .35s ease both; box-shadow:0 12px 25px #4d304055; text-align:center; }
+
+    /* The album is deliberately framed as a physical object, then the actual page content remains readable. */
+    .book-scene { width:min(1100px,96vw); text-align:center; perspective:1800px; }
+    .book-title { color:#fff9; font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px; }
+    .book { width:min(920px,92vw); aspect-ratio:1.58; margin:auto; position:relative; transform-style:preserve-3d; transition:transform .8s ease; }
+    .book.open { transform:rotateX(2deg); }
+    .cover, .spread { position:absolute; inset:0; border-radius:5px 14px 14px 5px; box-shadow:0 20px 45px #4b28392e; }
+    .cover { z-index:4; background:#b75b70; border:12px solid #894456; display:grid; place-items:center; color:#fff; transform-origin:left; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); overflow:hidden; }
+    .cover:after { content:""; position:absolute; inset:18px; border:1px solid #fbd8dcaa; pointer-events:none; }
+    .book.open .cover { transform:rotateY(-178deg); pointer-events:none; }
+    .cover-content { position:relative; z-index:1; padding:18px; }
+    .cover .kitty { width:min(230px,38%); margin:0 auto -6px; }
+    .cover h2 { font-size:clamp(2.4rem,7vw,5.5rem); margin:0; }
+    .cover p { font-size:.93rem; margin:8px 0; }
+    .cover small { opacity:.8; font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; }
+    .spread { display:grid; grid-template-columns:1fr 1fr; overflow:hidden; background:#f6e5c7; transform-origin:left; }
+    .page { position:relative; padding:clamp(16px,4vw,46px); background:var(--cream); overflow:hidden; }
+    .page + .page { border-left:2px solid #e7cda7; box-shadow:inset 14px 0 20px #9f704012; }
+    .page:before { content:"✿"; position:absolute; color:#8dae87; font-size:clamp(2rem,5vw,4rem); opacity:.32; right:12%; top:4%; transform:rotate(20deg); }
+    .page:after { content:"❧"; position:absolute; color:#d58a64; font-size:clamp(2rem,5vw,4rem); opacity:.38; left:9%; bottom:4%; transform:rotate(-25deg); }
+    .photo-frame { height:72%; display:grid; place-items:center; padding:11px; background:#fff; box-shadow:4px 7px 13px #8c654633; transform:rotate(-2deg); position:relative; z-index:1; }
+    .photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .photo-caption { margin-top:18px; font-family:'Cormorant Garamond',serif; font-size:clamp(1.3rem,3vw,2rem); color:#b84f68; position:relative; z-index:1; }
+    .message-page { display:flex; align-items:center; justify-content:center; text-align:center; }
+    .message-page .message { position:relative; z-index:1; }
+    .message-page h3 { font:700 clamp(2rem,5vw,4.2rem) 'Cormorant Garamond',serif; color:#bf5870; margin:14px 0; }
+    .message-page p { font-family:'Cormorant Garamond',serif; font-size:clamp(1.25rem,2.5vw,2rem); line-height:1.35; }
+    .lilies { color:#7f9f75; letter-spacing:.35em; font-size:1.8rem; }
+    .book-controls { margin:18px auto 0; display:flex; justify-content:center; gap:14px; align-items:center; color:#fff; }
+    .book-controls .btn { padding:10px 21px; }
+    .counter { font-size:.8rem; color:#fff; min-width:120px; }
+
+    .no-button { position:relative; }
+    .no-button.runaway { position:fixed; z-index:10; }
+    .ending .panel { padding-bottom:55px; }
+    .love-rain { position:fixed; inset:0; pointer-events:none; z-index:30; overflow:hidden; }
+    .love-rain span { position:absolute; top:105%; color:#d54d72; animation:rain var(--time) linear forwards; left:var(--left); font-size:var(--size); }
+    @keyframes appear { from { opacity:0; transform:scale(.97) translateY(12px); } to { opacity:1; transform:none; } }
+    @keyframes float { 50% { transform:translateY(-10px) rotate(1deg); } }
+    @keyframes drift { 0% { transform:translateY(10px); opacity:0; } 30%,70% { opacity:.75; } 100% { transform:translateY(-100px) rotate(25deg); opacity:0; } }
+    @keyframes pop { from { opacity:0; transform:scale(.2) rotate(-25deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+    @keyframes toast { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+    @keyframes rain { to { transform:translateY(-120vh) rotate(540deg); opacity:0; } }
+    @media (max-width:600px) { .panel { padding:32px 20px; } .book { aspect-ratio:.72; width:min(430px,88vw); } .spread { aspect-ratio:.72; grid-template-columns:1fr 1fr; } .page { padding:12px 9px; } .photo-frame { height:55%; padding:5px; } .photo-caption { margin-top:12px; font-size:1.08rem; } .message-page p { font-size:1.08rem; } .message-page h3 { font-size:2rem; } .cover .kitty { width:52%; } }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <section class="screen active" id="welcome">
+      <span class="heart one">♥</span><span class="heart two">♥</span><span class="heart three">♥</span>
+      <div class="panel"><div class="eyebrow">A tiny note from Prajaya</div><h1>For my cutieeee</h1><p>I know you are tired today, but you are a hard working girl who won't give up easily. I will always cherish and support you, so there's a special surprise for you by me.</p><div class="signature">With all my love, PRAJAYA</div><div class="actions"><button class="btn" data-go="kitty-love">Yes, show me ♡</button></div></div>
+    </section>
+    <section class="screen" id="kitty-love"><span class="burst a">♥</span><span class="burst b">♥</span><span class="burst c">♥</span><div class="panel"><img class="kitty" src="🌷 Cute Hello Kitty Holding a Pink Tulip Bouquet Sticker 🌸.jpg" alt="Hello Kitty with a pink tulip bouquet"><h2>A little love, just for you</h2><p>Yayyy! Hello Kitty has a bouquet and a very important promise to ask.</p></div></section>
+    <section class="screen" id="promise"><div class="panel"><img class="kitty" src="🌷 Cute Hello Kitty Holding a Pink Tulip Bouquet Sticker 🌸.jpg" alt="Hello Kitty holding lilies"><div class="eyebrow">Promise one</div><h2>Promise me, cutie</h2><p>First promise me you won't feel that you are not worthy to be loved, because I'm there always to love and cherish you.</p><div class="actions"><button class="btn yes" data-go="near-surprise">Yes, I promise ♡</button><button class="btn soft no-button" data-no="promise">No</button></div></div></section>
+    <section class="screen" id="near-surprise"><div class="panel"><div class="eyebrow">One more thing...</div><h2>One more question, cutieee</h2><p>You are just near the surprise. Ready to come a little closer?</p><div class="actions"><button class="btn" data-go="question-two">Yes, take me ♡</button><button class="btn soft no-button" data-no="near">No</button></div></div></section>
+    <section class="screen" id="question-two"><div class="panel"><img class="kitty" src="🌷 Cute Hello Kitty Holding a Pink Tulip Bouquet Sticker 🌸.jpg" alt="Hello Kitty with a bouquet"><div class="eyebrow">Promise two</div><h2>Say it out loud</h2><p>Tell me you are a beautiful girl, with a heart as lovely as this lilies bouquet.</p><div class="actions"><button class="btn" data-go="book">Yes, I am ♡</button><button class="btn soft no-button" data-no="beautiful">No</button></div></div></section>
+    <section class="screen" id="book"><div class="book-scene"><div class="book-title">A handmade book of little memories</div><div class="book" id="album"><div class="cover"><div class="cover-content"><img class="kitty" src="🌷 Cute Hello Kitty Holding a Pink Tulip Bouquet Sticker 🌸.jpg" alt="Hello Kitty giving a bouquet"><h2>A little surprise</h2><p>for my cutieeee</p><small>touch anywhere to open</small></div></div><div class="spread"><div class="page photo-page"><div class="photo-frame"><img id="photo" src="1785777813051.jpg" alt="A happy memory"></div><div class="photo-caption" id="caption">A memory I keep close</div></div><div class="page message-page"><div class="message"><div class="lilies">✿ ❀ ✿</div><h3 id="message-title">You make ordinary days sparkle.</h3><p id="message-text">Every version of you is worth celebrating. Thank you for being wonderfully, completely you.</p><div class="lilies">❀ ✿ ❀</div></div></div></div></div><div class="book-controls"><button class="btn soft" id="prev" aria-label="Previous page">←</button><span class="counter" id="counter">Spread 1 of 7</span><button class="btn" id="next" aria-label="Next page">Next →</button></div></div></section>
+    <section class="screen ending" id="ending"><div class="panel"><div class="eyebrow">The last page</div><h2>Here's the end of the scrapbook, cutieee</h2><p>Hope you love it as much as I loved making every little page for you.</p><div class="actions"><button class="btn" data-go="love-finale">Yes, I love it ♡</button><button class="btn soft no-button" data-no="ending">No</button></div></div></section>
+    <section class="screen" id="love-finale"><div class="panel"><div class="eyebrow">Always yours</div><h1>Love you endlessly</h1><p>Keep this little book whenever you need a reminder: you are loved, cherished, and never alone.</p><div class="signature">Prajaya ♡</div></div><div class="love-rain" id="love-rain"></div></section>
+  </main>
+  <script>
+    const kittyFile = '🌷 Cute Hello Kitty Holding a Pink Tulip Bouquet Sticker 🌸.jpg';
+    const photos = ['1785777813051.jpg','1785778022003.jpg','1785778022019.jpg','1786987498388.jpg','FB_IMG_1786908723861-1.jpg','FB_IMG_1786908785172.jpg','FB_IMG_1786908830084.jpg'];
+    const memories = [
+      ['A memory I keep close','Every version of you is worth celebrating. Thank you for being wonderfully, completely you.'],
+      ['Your smile is my favorite','You bring a soft kind of magic into every room, even on the days you do not notice it.'],
+      ['For all your brave days','I see how hard you work. I hope you see the strong, beautiful girl I see too.'],
+      ['You are my happy place','Thank you for the tiny moments, the big laughs, and every lovely little surprise of you.'],
+      ['A flower for your heart','May life be gentle with you. And when it is not, my hand will always be here to hold yours.'],
+      ['Keep shining, cutieee','You are allowed to rest, dream, and be loved without having to earn it.'],
+      ['My favorite person','This book ends here, but my choosing you and cherishing you never will.']
+    ];
+    const screens = [...document.querySelectorAll('.screen')];
+    const go = id => { screens.forEach(screen => screen.classList.toggle('active', screen.id === id)); window.scrollTo(0,0); };
+    const toast = text => { document.querySelector('.toast')?.remove(); const note=document.createElement('div'); note.className='toast'; note.textContent=text; document.body.append(note); setTimeout(()=>note.remove(),2600); };
+    const runAway = button => { button.classList.add('runaway'); button.style.left = `${Math.max(8,Math.random()*78)}%`; button.style.top = `${Math.max(12,Math.random()*74)}%`; };
+    document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => { const target=button.dataset.go; if(target==='kitty-love'){ go(target); setTimeout(()=>go('promise'),2300); } else go(target); }));
+    document.querySelectorAll('[data-no]').forEach(button => { let tries=0; button.addEventListener('mouseenter', () => { if(button.dataset.no !== 'beautiful') runAway(button); }); button.addEventListener('click', event => { event.stopPropagation(); tries++; const kind=button.dataset.no; if(kind==='beautiful'){ toast('You mean yesssss ♡'); go('book'); return; } if((kind==='promise' && tries>=4) || (kind==='near' && tries>=3) || (kind==='ending' && tries>=3)){ button.textContent='Yes ♡'; button.classList.remove('soft','runaway'); button.dataset.no=''; button.onclick=null; if(kind==='promise') go('near-surprise'); else if(kind==='near') go('question-two'); else { go('love-finale'); makeLove(); } return; } if(kind==='near') toast('The answer is not available, cutieee. Try again ♡'); else if(kind==='ending') toast('Option not available, but love is! Try again ♡'); else toast('That button is feeling shy... try again ♡'); if(kind!=='beautiful') runAway(button); }); });
+    const album=document.getElementById('album'), photo=document.getElementById('photo'), caption=document.getElementById('caption'), title=document.getElementById('message-title'), text=document.getElementById('message-text'), counter=document.getElementById('counter'); let spread=0, opened=false;
+    const renderSpread = () => { const memory=memories[spread]; photo.src=photos[spread]; caption.textContent=memory[0]; title.textContent=memory[0]; text.textContent=memory[1]; counter.textContent=`Spread ${spread+1} of ${photos.length}`; document.getElementById('prev').disabled=spread===0; document.getElementById('next').textContent=spread===photos.length-1?'Finish ♡':'Next →'; };
+    document.querySelector('[data-go="book"]').addEventListener('click', () => { spread=0; opened=false; album.classList.remove('open'); renderSpread(); });
+    album.addEventListener('click', event => { if(!opened){ opened=true; album.classList.add('open'); return; } if(event.target.closest('.book-controls')) return; if(event.clientX > window.innerWidth/2) document.getElementById('next').click(); else document.getElementById('prev').click(); });
+    document.getElementById('next').addEventListener('click', event => { event.stopPropagation(); if(!opened){opened=true; album.classList.add('open'); return;} if(spread<photos.length-1){ spread++; renderSpread(); } else go('ending'); });
+    document.getElementById('prev').addEventListener('click', event => { event.stopPropagation(); if(spread>0){ spread--; renderSpread(); } });
+    const rain=document.getElementById('love-rain'); const makeLove=()=>{ rain.innerHTML=''; for(let i=0;i<34;i++){ const heart=document.createElement('span'); heart.textContent=['♥','♡','❤'][i%3]; heart.style.setProperty('--left',`${Math.random()*100}%`); heart.style.setProperty('--size',`${1+Math.random()*2.2}rem`); heart.style.setProperty('--time',`${3+Math.random()*4}s`); heart.style.animationDelay=`${Math.random()*2}s`; rain.append(heart); } }; document.querySelector('[data-go="love-finale"]').addEventListener('click',makeLove);
+  </script>
+</body>
+</html>
